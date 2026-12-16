@@ -103,7 +103,7 @@ for (const [path, model, tag, noun, field, example, value] of [
 }
 const html = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Киноафиша API · Swagger UI</title><link rel="stylesheet" href="/swagger-ui.css"></head><body style="margin:0"><div id="swagger-ui"></div><script src="/swagger-ui-bundle.js"></script><script>SwaggerUIBundle({url:'/openapi.json',dom_id:'#swagger-ui',deepLinking:true,validatorUrl:null,defaultModelsExpandDepth:-1})</script></body></html>`;
 const pages = new Map([
-  ["/", ["text/html", html]],
+  ["/docs", ["text/html", html]],
   ["/openapi.json", ["application/json", JSON.stringify(spec)]],
 ]);
 for (const [file, mime] of [
@@ -116,7 +116,16 @@ for (const [file, mime] of [
   ]);
 }
 export function docs(req, res) {
-  const page = pages.get(req.url.split("?")[0]);
+  const path = req.url.split("?")[0];
+  if (
+    (path === "/" || path === "/docs/") &&
+    ["GET", "HEAD"].includes(req.method)
+  ) {
+    res.writeHead(302, { Location: "/docs" });
+    res.end();
+    return true;
+  }
+  const page = pages.get(path);
   if (!page || !["GET", "HEAD"].includes(req.method)) return false;
   res.writeHead(200, {
     "Content-Type": page[0] + "; charset=utf-8",
