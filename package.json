@@ -6,16 +6,10 @@
     "node": "24.x"
   },
   "scripts": {
-    "start": "node server.js",
-    "test": "node unit.js",
-    "local": "node server.js --local"
+    "postinstall": "sh build.sh",
+    "start": "exec .venv/bin/python -m uvicorn main:app --host 0.0.0.0 --port ${PORT:-10000}"
   },
   "dependencies": {
-    "pg": "^8.23.1",
     "swagger-ui-dist": "^5.36.0"
-  },
-  "devDependencies": {
-    "@electric-sql/pglite": "^0.6.3",
-    "prettier": "^3.10.3"
   }
 }
