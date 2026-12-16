@@ -1,3 +1,4 @@
+import {docs} from "./swagger.js";
 import http from "node:http";
 import pg from "pg";
 import api from "./api.js";
@@ -21,6 +22,7 @@ const port = local ? 3011 : Number(process.env.PORT || 10000);
 http
   .createServer(async (req, res) => {
     try {
+      if (docs(req,res)) return;
       const opts = { method: req.method };
       if (["POST", "PUT"].includes(req.method)) {
         let size = 0,
